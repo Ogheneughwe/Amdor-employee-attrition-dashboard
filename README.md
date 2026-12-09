@@ -29,6 +29,7 @@ A company is losing staff and wants to know where. **Which groups of employees l
 | Average age | 37 |
 | Departments | 3: Research & Development, Sales, Human Resources |
 | Leavers by gender | 150 male (17.0% of men) and 87 female (14.8% of women) |
+| Overtime | Employees working overtime left at 30.5%, against 10.4% for those who did not |
 
 ## The dashboard
 
@@ -40,38 +41,48 @@ One page with headline cards, a gender and attrition slicer, and twelve charts: 
 
 ## What stands out
 
-Rates below are leavers divided by headcount, calculated from the figures printed on the dashboard.
+Rates are leavers divided by headcount, recalculated from the raw data in `data/`.
 
 | Group | Leavers | Headcount | Attrition rate |
 |---|---|---|---|
+| Works overtime | 127 | 416 | **30.5%** |
+| No overtime | 110 | 1,054 | 10.4% |
+| Travels frequently | 69 | 277 | **24.9%** |
+| Travels rarely | 156 | 1,043 | 15.0% |
+| Does not travel | 12 | 150 | 8.0% |
+| Single | 120 | 470 | **25.5%** |
+| Married | 84 | 673 | 12.5% |
+| Divorced | 33 | 327 | 10.1% |
 | Age 18-25 | 44 | 123 | **35.8%** |
 | Age 26-35 | 116 | 606 | 19.1% |
 | Age 36-45 | 43 | 468 | 9.2% |
-| Age 46-55 | 26 | 226 | 11.5% |
-| Age 55 plus | 8 | 47 | 17.0% |
 | Job Level 1 | 143 | 543 | **26.3%** |
-| Job Level 2 | 52 | 534 | 9.7% |
-| Job Level 3 | 32 | 218 | 14.7% |
-| Job Level 4 | 5 | 106 | 4.7% |
-| Job Level 5 | 5 | 69 | 7.2% |
+| Job Level 2 to 5 | 94 | 927 | 10.1% |
+| Sales Representative | 33 | 83 | **39.8%** |
+| Laboratory Technician | 62 | 259 | 23.9% |
+| Research Director | 2 | 80 | 2.5% |
+| Sales department | 92 | 446 | 20.6% |
+| Human Resources department | 12 | 63 | 19.0% |
+| Research & Development department | 133 | 961 | 13.8% |
 
-- **The youngest and most junior staff leave most.** One in three employees aged 18-25 left, and more than a quarter of Job Level 1 staff.
-- **Most leavers are in a few places.** Research & Development accounts for 56% of leavers, Sales 39% and Human Resources 5%. By marital status, single employees account for 120 of the 237 leavers, married 84 and divorced 33 (counts, not rates).
-- **Roles:** Laboratory Technician (62), Sales Executive (57), Research Scientist (47) and Sales Representative (33) account for 199 of the 237 leavers.
-- **Travel:** 66% of leavers travel rarely and 29% travel frequently. This is a share of leavers, not a rate, because the dashboard does not show how many employees are in each travel group.
-- **Satisfaction:** leavers are spread across all four levels (73 satisfied, 66 very dissatisfied, 52 very satisfied, 46 dissatisfied), so satisfaction alone does not separate them.
+- **Overtime is the strongest single signal.** Employees who work overtime leave at three times the rate of those who do not.
+- **Early-career, junior and single employees leave most.** Leavers had a median monthly income of 3,202 against 5,204 for stayers, and a median of 3 years at the company against 6.
+- **Counts can mislead.** Research & Development has the most leavers (133, 56%) simply because it is the biggest department. Its rate (13.8%) is the lowest of the three. Sales has the highest rate (20.6%).
+- **Job satisfaction matters in the expected direction.** Attrition is 22.8% at satisfaction level 1 and 11.3% at level 4. The dashboard shows only counts, which hides this.
+- **Gender is a small difference:** 17.0% of men and 14.8% of women left.
 
 ## Limits
 
-- The dashboard shows counts of leavers for most groups, not rates. A group with many leavers may simply be a large group. Only age group and job level have both numbers here, so only those rates are calculated above.
-- Charts show association. Nothing here proves that age, job level or travel causes people to leave.
-- Pay, tenure, overtime and manager data are not on the dashboard, and these usually matter for attrition.
-- Single snapshot: no dates, so trends over time cannot be read.
+- The dashboard charts show counts of leavers. Counts follow group size, so use the rates above to compare groups.
+- These are associations in one snapshot. Overtime, travel and income move together, and none is shown to cause people to leave.
+- The data has no dates, so it cannot show trends or when people left.
+- Rates for small groups (for example Research Director, 80 employees) rest on few cases.
 
 ## Files
 
 | File | Purpose |
 |---|---|
+| `data/Amdor_Analytics_Attrition.csv` | Employee data used for the dashboard (1,470 rows, 35 columns) |
 | `assets/hr_attrition_dashboard.png` | Screenshot of the Excel dashboard |
 | `assets/amdor_logo.png` | Logo |
 
